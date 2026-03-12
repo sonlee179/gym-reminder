@@ -1,0 +1,17 @@
+<link rel="stylesheet" href="/style.css">
+
+<div class="container">
+
+<h2>Sửa lịch tập</h2>
+
+<form action="/update/<%= schedule._id %>" method="POST">
+
+<input name="exercise" value="<%= schedule.exercise %>">
+
+<input type="datetime-local" name="time">
+
+<button>Cập nhật</button>
+
+</form>
+
+</div>

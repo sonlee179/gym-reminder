@@ -1,0 +1,89 @@
+<link rel="stylesheet" href="/style.css">
+
+<script src="/app.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="container">
+
+<h2>Dashboard lịch tập</h2>
+
+<button onclick="toggleMode()">Dark / Light</button>
+
+<form>
+
+<input name="keyword" placeholder="Tìm bài tập">
+
+<button>Tìm</button>
+
+</form>
+
+<a href="/create">
+
+<button>Tạo lịch tập</button>
+
+</a>
+
+<% schedules.forEach(s=>{ %>
+
+<div class="card">
+
+<img src="/images/<%= s.image %>" width="80">
+
+<div>
+
+<b><%= s.exercise %></b>
+
+<br>
+
+<span class="time">
+
+<%= new Date(s.time).toLocaleString() %>
+
+</span>
+
+</div>
+
+<div class="actions">
+
+<a href="/edit/<%= s._id %>">Sửa</a>
+
+|
+
+<a href="/delete/<%= s._id %>">Xóa</a>
+
+</div>
+
+</div>
+
+<% }) %>
+
+<canvas id="chart"></canvas>
+
+</div>
+
+<script>
+
+const ctx=document.getElementById("chart")
+
+new Chart(ctx,{
+
+type:"bar",
+
+data:{
+
+labels:["Chạy bộ","Hít đất","Yoga","Plank","Gập bụng"],
+
+datasets:[{
+
+label:"Số lần tập",
+
+data:[5,3,2,4,1]
+
+}]
+
+}
+
+})
+
+</script>
